@@ -8,705 +8,221 @@
 <title>Kaylin Ngo — Data-Driven Launch &amp; Growth Marketer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@100,400;100,500;100,600;125,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant:ital,wght@1,500&display=swap">
 
 <style>
-  :root {
-    --ink:      #14140F;
-    --ink-80:   #26251D;
-    --ink-line: #4A473C;
-    --cream:    #F7F4EC;
-    --white:    #FFFFFF;
-    --gold:     #C9A24B;
-    --gold-dim: #A78235;
-    --body:     #3A362C;
-    --muted:    #6B6858;
-    --faint:    #8A8676;
-    --line:     #E0DBCB;
-    --on-ink:   #D8D5C8;
-    --on-ink-2: #B8B4A5;
-
-    --display: "Archivo Black", "Arial Black", Impact, sans-serif;
-    --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-
-    --pad: clamp(1.25rem, 5vw, 4.5rem);
-    --maxw: 76rem;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--body);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body.locked { overflow: hidden; }
-
-  img { max-width: 100%; display: block; }
-
-  a { color: inherit; }
-
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-  .shell { max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
-
-  .eyebrow {
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
-    margin: 0;
-  }
-
-  .on-dark .eyebrow, .ink .eyebrow { color: var(--gold); }
-
-  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; margin: 0; }
-
-  /* Archivo Black has no Vietnamese accents, so Vietnamese titles use Archivo at its widest and heaviest */
-  h2.vi, h3.vi { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-stretch: 125%; }
-
-  /* ---------------- nav ---------------- */
-
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: var(--ink);
-    color: var(--cream);
-    border-bottom: 1px solid var(--ink-line);
-  }
-
-  .nav-in {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0.85rem var(--pad);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .nav-name {
-    font-family: var(--display);
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-  }
-
-  .nav-links { display: flex; gap: 1.35rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
-  .nav-links a { text-decoration: none; color: var(--on-ink-2); transition: color 0.15s; }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-links a.cta { color: var(--gold); }
-
-  @media (max-width: 34rem) { .nav-links a:not(.cta) { display: none; } }
-
-  /* ---------------- hero ---------------- */
-
-  .hero { background: var(--ink); color: var(--cream); }
-
-  .hero-in {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: clamp(3rem, 9vw, 6.5rem) var(--pad) clamp(3.25rem, 9vw, 6rem);
-    display: grid;
-    gap: clamp(1.6rem, 4vw, 3.5rem);
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: end;
-  }
-
-  @media (max-width: 54rem) { .hero-in { grid-template-columns: 1fr; align-items: start; } }
-
-  h1 {
-    font-size: clamp(2.6rem, 8.5vw, 5.2rem);
-    line-height: 0.94;
-    margin: 1rem 0 0.9rem;
-    text-wrap: balance;
-  }
-
-  .tagline {
-    color: var(--gold);
-    font-size: clamp(0.95rem, 2vw, 1.12rem);
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    margin: 0 0 1.1rem;
-  }
-
-  .hero p.lede { color: var(--on-ink); font-size: 1.02rem; max-width: 34em; margin: 0 0 1.9rem; }
-
-  .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-
-  .btn {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.85rem 1.5rem;
-    text-decoration: none;
-    border: 1px solid transparent;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-
-  .btn-gold { background: var(--gold); color: var(--ink); }
-  .btn-gold:hover { background: var(--cream); }
-  .btn-ghost { border-color: var(--ink-line); color: var(--cream); }
-  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-  .hero-facts {
-    border-left: 1px solid var(--ink-line);
-    padding-left: clamp(1rem, 2.5vw, 2rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-  }
-
-  @media (max-width: 54rem) { .hero-facts { border-left: none; border-top: 1px solid var(--ink-line); padding: 1.6rem 0 0; flex-direction: row; flex-wrap: wrap; gap: 1.5rem 2.5rem; } }
-
-  .fact-n { font-family: var(--display); font-size: 1.7rem; color: var(--gold); line-height: 1; }
-  .fact-l { font-size: 0.76rem; color: var(--on-ink-2); letter-spacing: 0.04em; margin-top: 0.3rem; max-width: 15em; }
-
-  /* ---------------- sections ---------------- */
-
-  section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
-
-  .sec-head { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
-  .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--ink); }
-  .sec-head .hint { font-size: 0.85rem; color: var(--faint); }
-
-  /* ---------------- work grid ---------------- */
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem);
-  }
-
-  .card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    text-align: left;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
-  }
-
-  .card:hover, .card:focus-visible {
-    border-color: var(--ink);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -18px rgba(20, 20, 15, 0.55);
-  }
-
-  .card-shot { aspect-ratio: 16 / 10; background: #EDE8DA; overflow: hidden; position: relative; }
-  .card-shot img { width: 100%; height: 100%; object-fit: cover; }
-  .card-shot.logo { display: flex; align-items: center; justify-content: center; padding: 7%; }
-  .card-shot.logo img { width: 100%; height: 100%; object-fit: contain; }
-
-  .card-body { padding: 1rem 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-  .card-body h3 { font-size: 1.05rem; color: var(--ink); line-height: 1.2; }
-  .card-desc { font-size: 0.88rem; color: var(--muted); margin: 0; }
-  .card-more { margin-top: auto; padding-top: 0.6rem; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-dim); }
-
-  /* typographic card for the case with no imagery */
-  .card-shot.type-only {
-    background: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-  }
-  .card-shot.type-only.gold { background: var(--gold); }
-  .card-shot.type-only.gold span { color: var(--ink); }
-  .card-shot.type-only span {
-    font-family: var(--display);
-    color: var(--gold);
-    font-size: 1.5rem;
-    letter-spacing: 0.02em;
-    text-align: center;
-    line-height: 1.1;
-  }
-
-  /* ---------------- image slots ---------------- */
-
-  /* frames carry no fill of their own — only an empty slot shows a background */
-  .frame { position: relative; background: transparent; }
-  .shot.missing .frame { background: #EDE8DA; }
-  .on-dark .shot.missing .frame { background: var(--ink-80); }
-  .sitecard .frame { background: #EDE8DA; }
-  .on-dark .sitecard .frame { background: var(--ink-80); }
-
-  .shot.missing .frame img { display: none; }
-  .shot.missing .frame::after {
-    content: "ADD  " attr(data-file);
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 1rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--faint);
-    border: 1px dashed var(--line);
-    white-space: pre-wrap;
-  }
-  .on-dark .shot.missing .frame::after { color: var(--on-ink-2); border-color: var(--ink-line); }
-  .shot.missing .frame { aspect-ratio: 16 / 10; }
-
-  .card-shot.missing img { display: none; }
-  .card-shot.missing::after {
-    content: "ADD  " attr(data-file);
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 1rem;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    color: var(--faint);
-    border-bottom: 1px dashed var(--line);
-  }
-
-  /* ---------------- modal ---------------- */
-
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(20, 20, 15, 0.86);
-    display: none;
-    padding: clamp(0.5rem, 3vw, 2.5rem);
-    overflow-y: auto;
-  }
-  .overlay.open { display: block; }
-
-  .modal {
-    background: var(--ink);
-    color: var(--cream);
-    max-width: 58rem;
-    margin: 0 auto;
-    border: 1px solid var(--ink-line);
-  }
-
-  .modal-bar {
-    position: sticky;
-    top: 0;
-    background: var(--ink);
-    border-bottom: 1px solid var(--ink-line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem clamp(1.1rem, 3vw, 2.25rem);
-    z-index: 2;
-  }
-
-  .modal-bar .who { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-
-  .x {
-    background: none;
-    border: 1px solid var(--ink-line);
-    color: var(--cream);
-    font-family: var(--sans);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.45rem 0.85rem;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .x:hover { border-color: var(--gold); color: var(--gold); }
-
-  .modal-in { padding: clamp(1.4rem, 4vw, 2.75rem) clamp(1.1rem, 3vw, 2.25rem) clamp(2rem, 5vw, 3rem); }
-
-  .modal-in h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.02; color: var(--cream); margin-bottom: 0.75rem; }
-  .modal-in .quote { font-size: 1.02rem; color: var(--gold); margin: 0 0 1.4rem; max-width: 32em; }
-
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.5rem;
-    font-size: 0.72rem;
-    color: var(--on-ink-2);
-    border-top: 1px solid var(--ink-line);
-    border-bottom: 1px solid var(--ink-line);
-    padding: 0.75rem 0;
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.02em;
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.75rem; }
-  .tag { border: 1px solid var(--ink-line); color: var(--gold); font-size: 0.7rem; padding: 0.32rem 0.7rem; letter-spacing: 0.03em; }
-
-  .n { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-  .card .n { color: var(--gold-dim); }
-  .hero .n, .impact .n { color: inherit; font-weight: inherit; }
-
-  .lab { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.45rem; }
-  .modal-in p.txt { color: var(--on-ink); font-size: 0.96rem; margin: 0 0 1.5rem; max-width: 40em; }
-  .modal-in ul { color: var(--on-ink); font-size: 0.96rem; margin: 0 0 1.5rem; padding-left: 1.1rem; max-width: 40em; display: flex; flex-direction: column; gap: 0.25rem; }
-
-  .impact { border-top: 1px solid var(--ink-line); padding-top: 1.4rem; margin-bottom: 1.9rem; }
-  .impact-n { font-family: var(--display); font-size: clamp(2rem, 6vw, 3rem); color: var(--gold); line-height: 1; margin-bottom: 0.55rem; }
-  .impact p { color: var(--on-ink); font-size: 0.96rem; margin: 0; max-width: 40em; }
-
-  .signoff { font-family: var(--display); font-size: 1rem; color: var(--cream); margin: 0 0 2rem; }
-
-  .ev-grid { align-items: start; }
-  .ev-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1.1rem;
-    margin-top: 0.75rem;
-    align-items: start;
-  }
-
-  .lb {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: rgba(20, 20, 15, 0.96);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(1rem, 4vw, 3rem);
-    cursor: zoom-out;
-  }
-  .lb.open { display: flex; }
-  .lb img { max-width: 96vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; }
-  .lb-x {
-    position: absolute;
-    top: clamp(0.75rem, 2vw, 1.5rem);
-    right: clamp(0.75rem, 2vw, 1.5rem);
-    background: none;
-    border: 1px solid var(--ink-line);
-    color: var(--cream);
-    font-family: var(--sans);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.45rem 0.85rem;
-    cursor: pointer;
-  }
-  .lb-x:hover { border-color: var(--gold); color: var(--gold); }
-
-  .video-frame { aspect-ratio: 16 / 9; background: var(--ink-80); border: 1px solid var(--ink-line); }
-  .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem; }
-  .album-grid { align-items: start; }
-  .acell { display: block; overflow: hidden; max-height: 30rem; background: transparent; }
-  .album-grid.lead > .acell:first-child { grid-column: 1 / -1; max-height: 34rem; }
-  .album-grid img { width: 100%; height: auto; display: block; cursor: zoom-in; }
-  @media (max-width: 44rem) { .album-grid { grid-template-columns: repeat(2, 1fr) !important; } }
-  .shot.missing .album-grid { display: none; }
-
-  .shot { margin: 0; }
-  .shot .frame img { width: 100%; height: auto; }
-
-  /* evidence thumbnails share one shape so the grid stays level */
-  .frame-fixed { display: block; overflow: hidden; max-height: 30rem; background: transparent; }
-  .frame-fixed img { width: 100%; height: auto; display: block; cursor: zoom-in; }
-  .shot.missing .frame-fixed { aspect-ratio: 4 / 3; }
-  /* two shots that belong together, stacked in one column */
-  .ev-stack { display: block; }
-  .ev-stack > .shot + .shot { margin-top: 1.35rem; }
-  .full { display: inline-block; margin-top: 0.35rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
-  .full:hover { text-decoration: underline; }
-  .shot figcaption { font-size: 0.9rem; color: var(--on-ink-2); margin-top: 0.55rem; line-height: 1.6; }
-  .shot figcaption b { color: var(--cream); font-weight: 600; }
-
-  .links { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1.25rem; font-size: 0.85rem; }
-  .links a { color: var(--gold); }
-
-  /* live-page preview cards */
-  .site-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-    gap: 1.1rem;
-    margin-top: 0.75rem;
-  }
-
-  .sitecard {
-    display: block;
-    text-decoration: none;
-    border: 1px solid var(--ink-line);
-    background: var(--ink-80);
-    transition: border-color 0.15s;
-  }
-  .sitecard:hover, .sitecard:focus-visible { border-color: var(--gold); }
-
-  .chrome {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem;
-    border-bottom: 1px solid var(--ink-line);
-  }
-  .dots { display: flex; gap: 4px; flex: 0 0 auto; }
-  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-line); display: block; }
-  .url {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.62rem;
-    color: var(--on-ink-2);
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .sitecard:hover .url { color: var(--gold); }
-  .go { font-size: 0.7rem; color: var(--gold); flex: 0 0 auto; }
-
-  /* ---------------- about ---------------- */
-
-  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
-  @media (max-width: 50rem) { .about-grid { grid-template-columns: 1fr; } }
-
-  .about-grid p { font-size: 1.02rem; margin: 0 0 1.1rem; max-width: 36em; }
-
-  .about-side { display: flex; flex-direction: column; gap: 1.5rem; }
-  .portrait { margin: 0; }
-  .portrait .frame { overflow: hidden; }
-  .portrait img { width: 100%; height: auto; display: block; }
-  .portrait.missing .frame img { display: none; }
-
-  .cred { border-left: 2px solid var(--gold); padding-left: 1.1rem; display: flex; flex-direction: column; gap: 1rem; }
-  .cred dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
-  .cred dd { margin: 0.15rem 0 0; font-size: 0.92rem; font-weight: 400; color: var(--body); line-height: 1.55; }
-  .cred dd span { display: block; font-size: 0.92rem; font-weight: 400; color: var(--body); line-height: 1.55; }
-
-  /* ---------------- method ---------------- */
-
-  .method { background: var(--ink); color: var(--cream); }
-  .method .sec-head h2 { color: var(--cream); }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: clamp(1.25rem, 3vw, 2.25rem); }
-  .step { border-top: 1px solid var(--ink-line); padding-top: 1rem; }
-  .step .n { font-family: var(--display); color: var(--gold); font-size: 0.95rem; }
-  .step h3 { font-size: 1rem; color: var(--cream); margin: 0.5rem 0 0.4rem; line-height: 1.25; }
-  .step p { font-size: 0.88rem; color: var(--on-ink-2); margin: 0; }
-
-  /* ---------------- skills ---------------- */
-
-  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
-  .skill-grid dt { font-family: var(--display); font-size: 0.85rem; color: var(--ink); letter-spacing: 0.01em; }
-  .skill-grid dd { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
-
-  /* ---------------- contact ---------------- */
-
-  .contact { background: var(--ink); color: var(--cream); }
-  .contact h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); color: var(--cream); max-width: 16em; line-height: 1.05; }
-  .contact p.lede { color: var(--on-ink); margin: 1rem 0 2rem; max-width: 34em; }
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; border-top: 1px solid var(--ink-line); padding-top: 1.6rem; margin-top: 2.4rem; }
-  .contact-grid dt { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-  .contact-grid dd { margin: 0.35rem 0 0; font-size: 0.95rem; }
-  .contact-grid a { color: var(--cream); }
-
-  footer { background: var(--ink); color: var(--faint); font-size: 0.75rem; border-top: 1px solid var(--ink-line); }
-  footer .shell { padding-top: 1.5rem; padding-bottom: 2rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+:root{--bg:#000;--deep:#140203;--red:#b3000c;--hot:#ff5a5f;--silver:#d9dee5;--ink:#0b0b0d;--text:#f4f5f7;--soft:#b9bbc2;--line:rgba(255,255,255,.17);--serif:"Cormorant",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--pad:clamp(1.15rem,4vw,3.5rem);--maxw:80rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:300 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0}
+h2,h3{font-weight:300;letter-spacing:-.02em}
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.n{color:#fff;font-weight:500}
+.nav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .shell{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.nav-name{text-decoration:none;font-weight:400}
+.nav-links{display:flex;align-items:center;gap:clamp(.9rem,2.4vw,2rem);font-size:.9rem}
+.nav-links a{text-decoration:none;color:var(--soft)}
+.nav-links a:hover{color:#fff}
+.nav-links .cta{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:.35rem 1.05rem}
+.nav-links .cta:hover{background:#fff;color:#000}
+@media(max-width:36rem){.nav-links a:not(.cta){display:none}}
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 75% at 72% 88%,#a8000b 0,#5a0006 38%,transparent 75%),#000}
+.hero .shell{position:relative}
+.stage{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,minmax(9.4rem,1fr));min-height:min(calc(100svh - 4rem),49rem);border-left:1px solid var(--line);border-right:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 100% 25%/50% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 100% 75%/50% 1px no-repeat}
+.stage::before{content:"";grid-area:1/4/5/7;background:linear-gradient(90deg,var(--line) 1px,transparent 0) 0 0/calc(100%/3) 100%}
+.object{grid-area:1/3/5/7;position:relative;min-width:0}
+.object canvas{position:absolute;inset:0;width:100%;height:100%}
+.object span{position:absolute;inset:0;display:none;place-items:center;font:italic 500 32rem/1 var(--serif);color:transparent;background:linear-gradient(120deg,#fff,#7d838c 45%,#fff 60%,#6d0008);-webkit-background-clip:text;background-clip:text}
+.object.flat span{display:grid}.object.flat canvas{display:none}
+.intro{grid-area:1/1/3/5;align-self:end;position:relative;z-index:2;padding:0 0 1.6rem 1.6rem}
+h1{font-weight:300;font-size:clamp(3.6rem,7.6vw,6.9rem);line-height:.86;letter-spacing:-.05em}
+h1 i{font:italic 500 1.16em/.8 var(--serif);letter-spacing:-.035em;padding-right:.06em}
+.pitch{grid-area:3/1/5/4;position:relative;z-index:2;padding:1.6rem;max-width:32rem}
+.pitch .role{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.35;color:#fff}
+.pitch .lede{color:var(--soft);margin:.9rem 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;text-decoration:none;border-radius:99px;padding:.72rem 1.6rem;font-weight:400;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.main{background:linear-gradient(100deg,#fff,#c3c9d2 60%,#eef1f4);color:#000;border-color:#fff}
+.btn.main:hover{background:#fff}
+.tile{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:1.1rem;border:1px solid rgba(255,255,255,.42);border-radius:6px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(20,4,6,.3));-webkit-backdrop-filter:blur(20px) brightness(.55);backdrop-filter:blur(20px) brightness(.55)}
+.tile b{font-weight:300;font-size:clamp(1.9rem,3.1vw,2.7rem);line-height:1.05;letter-spacing:-.04em}
+.tile span{font-size:.84rem;line-height:1.4;font-weight:400;margin-top:.4rem}
+.t1{grid-area:4/4}.t2{grid-area:3/5}.t3{grid-area:2/6}
+.t1::after,.t2::after{content:"";position:absolute;right:-19px;top:-19px;width:36px;height:36px;background:#fff;clip-path:polygon(50% 0,53.5% 46.5%,100% 50%,53.5% 53.5%,50% 100%,46.5% 53.5%,0 50%,46.5% 46.5%)}
+@media(max-width:60rem){.stage{display:block;min-height:0;background:none;border:0;padding:2.6rem 0 1.5rem}.intro,.pitch{padding:0}.pitch{margin-top:1.5rem}.object{height:min(88vw,26rem);margin:.5rem 0 -5.5rem}.tile{margin-top:-1px;border-radius:0;display:grid;grid-template-columns:7.2rem 1fr;align-items:center;gap:.8rem}.tile span{margin:0}.tile::after,.stage::before{display:none}}
+section{padding:clamp(4rem,8vw,7rem) 0}
+.sec{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.05;margin-bottom:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em}
+.group{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem;padding-bottom:.9rem}
+.group h3{font-size:1.35rem}.group p{color:var(--soft);font-size:.93rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid+.group{margin-top:clamp(2.8rem,5vw,4.5rem)}
+.card{font:inherit;color:inherit;text-align:left;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.card:hover,.card:focus-visible{background:linear-gradient(180deg,transparent 40%,#6d0008)}
+.card:focus-visible{outline-offset:-3px}
+.card-shot{width:100%;aspect-ratio:16/9;overflow:hidden;background:#16161a}
+.card-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card-shot.logo{padding:6%}.card-shot.logo img{object-fit:contain;object-position:center}.card-shot.mul img{mix-blend-mode:multiply}
+.card-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.45rem;flex:1;width:100%}
+.card-body h4{margin:0;font:italic 500 clamp(1.9rem,3vw,2.6rem)/1.08 var(--serif);letter-spacing:-.015em}
+.card-kind{color:var(--soft);font-size:.9rem}
+.card-desc{font-size:1.02rem;color:#dcdde2;max-width:34em}
+.card-more{margin-top:auto;padding-top:.8rem;font-weight:400;font-size:.93rem;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:var(--hot)}
+@media(max-width:44rem){.grid{grid-template-columns:1fr}}
+.card-shot.missing img,.shot.missing img{display:none}
+.how{background:radial-gradient(70% 90% at 12% 100%,#5a0006,transparent 70%)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.steps li{padding:1.5rem;min-height:15rem;display:flex;flex-direction:column}
+.steps li+li{border-left:1px solid var(--line)}
+.steps b{font:italic 500 2.6rem/1 var(--serif);margin-bottom:3rem}
+.steps h3{font-size:1.2rem;line-height:1.3;min-height:2.6em;margin:0 0 .6rem}.steps p{color:var(--soft);font-size:.95rem}
+@media(max-width:60rem){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:34rem){.steps{grid-template-columns:1fr}.steps li{min-height:0}.steps b{margin-bottom:1.2rem}.steps h3{min-height:0}.steps li+li{border-left:0;border-top:1px solid var(--line)}}
+.skills div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.3rem 2rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.skills div:last-child{border-bottom:1px solid var(--line)}
+.skills dt{font-size:1.2rem}.skills dd{color:var(--soft)}
+@media(max-width:40rem){.skills div{grid-template-columns:1fr}}
+.about{color:var(--ink);background:linear-gradient(115deg,#f3f5f7,#c5cbd4 42%,#eef0f3 66%,#b4bbc5)}
+.about :focus-visible{outline-color:#000}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.8rem,5vw,5rem);align-items:center}
+.about img{width:100%;border-radius:6px}
+.about p{font-size:1.1rem;font-weight:400;max-width:36em;margin-bottom:1.1rem}
+.cred{margin-top:2.2rem;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(0,0,0,.28)}
+.cred div{padding:1rem 1rem 1rem 0;border-bottom:1px solid rgba(0,0,0,.28)}
+.cred dt{font-weight:500}.cred dd{font-weight:400;font-size:.95rem;line-height:1.55;color:#26262b}
+@media(max-width:50rem){.about-grid,.cred{grid-template-columns:1fr}}
+.contact{background:radial-gradient(75% 110% at 80% 110%,#b3000c,#4d0005 45%,transparent 78%)}
+.contact .lede{color:#dcdde2;font-size:1.1rem;margin-bottom:1.8rem}
+.contact dl{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:3.2rem}
+.contact dl div{padding:1.2rem 1.4rem}.contact dl div+div{border-left:1px solid var(--line)}
+.contact dt{color:var(--soft);font-size:.9rem}.contact dd{font-weight:400;overflow-wrap:anywhere}
+@media(max-width:44rem){.contact dl{grid-template-columns:1fr}.contact dl div+div{border-left:0;border-top:1px solid var(--line)}}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2rem;color:var(--soft);font-size:.85rem}
+.overlay{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;padding:clamp(0rem,2.5vw,2rem);background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.overlay.open{display:block}
+.modal{max-width:68rem;margin:0 auto;background:#050506;border:1px solid rgba(255,255,255,.28)}
+.modal-bar{position:sticky;top:calc(-1*clamp(0rem,2.5vw,2rem));z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem clamp(1.1rem,3vw,2.2rem);background:#050506;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--soft)}
+.x,.lb-x{font:400 .9rem var(--sans);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:.45rem 1.1rem;cursor:pointer}
+.x:hover,.lb-x:hover{background:#fff;color:#000}
+.modal-in{padding:clamp(1.5rem,4vw,2.8rem) clamp(1.1rem,3vw,2.2rem) 3rem}
+.modal-in h2{font:italic 500 clamp(2.7rem,7vw,4.8rem)/1 var(--serif);letter-spacing:-.02em}
+.meta-row{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;color:var(--soft);margin:.9rem 0 1.8rem}
+.bento{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.bento>div{padding:1.5rem;min-width:0}
+.bento>div:nth-child(even){border-left:1px solid var(--line)}.bento>div:nth-child(n+3){border-top:1px solid var(--line)}
+.lab{font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:400}
+.bento .lab{font-size:1rem;color:var(--soft)}
+.bento p,.bento li{color:#e6e7ea}.bento ul{padding-left:1.1rem;display:grid;gap:.4rem}
+.bento .impact{background:radial-gradient(120% 120% at 100% 100%,#c2000d,#5e0007 60%,#2a0003)}
+.bento .impact .lab{color:#fff}
+.impact-n{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:.9rem}
+@media(max-width:46rem){.bento{grid-template-columns:1fr}.bento>div:nth-child(even){border-left:0}.bento>div+div{border-top:1px solid var(--line)}}
+.block{margin-top:2.6rem}
+.ev-grid,.site-grid,.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.2rem;align-items:start}
+.album-grid.lead>:first-child{grid-column:1/-1}
+.frame-fixed,.acell{display:block;overflow:hidden;max-height:32rem}
+.shot img{width:100%;height:auto}.frame-fixed img,.album-grid img{cursor:zoom-in}
+.shot figcaption{margin-top:.6rem;color:var(--soft);font-size:.93rem;line-height:1.55}.shot figcaption b{color:#fff;font-weight:500}
+.ev-stack>.shot+.shot{margin-top:1.3rem}
+.sitecard{display:block;text-decoration:none;border:1px solid var(--line)}.sitecard:hover{border-color:#fff}
+.chrome{display:flex;gap:.6rem;padding:.45rem .7rem;font-size:.78rem;color:var(--soft)}.dots{display:none}.url{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.video-frame{aspect-ratio:16/9;max-width:40rem}.video-frame iframe{width:100%;height:100%;border:0}
+@media(max-width:44rem){.album-grid{grid-template-columns:1fr 1fr!important}}
+.lb{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(0,0,0,.95);cursor:zoom-out}.lb.open{display:grid}
+.lb img{max-width:96vw;max-height:90vh;object-fit:contain}.lb-x{position:absolute;top:1rem;right:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 
-<nav class="nav">
-  <div class="nav-in">
-    <div class="nav-name">KAYLIN NGO</div>
-    <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="cta" href="assets/Kaylin-Ngo-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
+<nav class="nav"><div class="shell">
+  <a class="nav-name" href="#top">Kaylin Ngo</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#approach">Approach</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="cta" href="assets/Kaylin-Ngo-Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
-</nav>
+</div></nav>
 
-<header class="hero">
-  <div class="hero-in">
-    <div>
-      <p class="eyebrow">Data-Driven Launch &amp; Growth Marketer</p>
-      <h1>KAYLIN NGO</h1>
-      <p class="tagline">Strategically told. Technically sold.</p>
-      <p class="lede">I bring new products, events and channels to market: learn the buyer, launch quickly, read the numbers, improve. Open to marketing roles in Hanoi or remote.</p>
-      <div class="btns">
-        <a class="btn btn-gold" href="#work">View work</a>
-        <a class="btn btn-ghost" href="#contact">Contact me</a>
-      </div>
-    </div>
-    <div class="hero-facts">
-      <div>
-        <div class="fact-n">250+</div>
-        <div class="fact-l">leads for an AI product with zero paid media</div>
-      </div>
-      <div>
-        <div class="fact-n">64%</div>
-        <div class="fact-l">of attendees at a flagship B2B event moved into the sales pipeline</div>
-      </div>
-      <div>
-        <div class="fact-n">319.7K</div>
-        <div class="fact-l">organic views in 28 days, 79.2% from non-followers</div>
-      </div>
-    </div>
+<header class="hero" id="top"><div class="shell"><div class="stage">
+  <div class="intro"><h1><i>Kaylin</i> Ngo</h1></div>
+  <div class="pitch">
+    <p class="role">Data-driven launch and growth marketer</p>
+    <p class="lede">I bring new products, events and channels to market: learn the buyer, launch quickly, read the numbers, improve. Open to marketing roles in Hanoi or remote.</p>
+    <div class="btns"><a class="btn main" href="#work">View work</a><a class="btn" href="#contact">Contact me</a></div>
   </div>
-</header>
+  <div class="object" id="object" aria-hidden="true"><canvas></canvas><span>K</span></div>
+  <div class="tile t1"><b>250+</b><span>leads for an AI product, no paid media</span></div>
+  <div class="tile t2"><b>64%</b><span>of flagship event attendees entered the pipeline</span></div>
+  <div class="tile t3"><b>319.7K</b><span>organic views in 28 days</span></div>
+</div></div></header>
 
-<section id="work">
-  <div class="shell">
-    <div class="sec-head">
-      <p class="eyebrow">Selected work</p>
-      <h2>SIX SELECTED PROJECTS</h2>
-      <p class="hint">Click a case to see the problem, the work and the result.</p>
-    </div>
+<section id="work"><div class="shell">
+  <h2 class="sec">Selected work</h2>
+  <div class="group"><h3>Campaigns and growth</h3><p>Leads, pipeline, contacts and clicks</p></div>
+  <div class="grid" id="cards"></div>
+  <div class="group"><h3>Websites</h3><p>Built around how each buyer looks for a product</p></div>
+  <div class="grid" id="cards-web"></div>
+</div></section>
 
-    <div class="grid" id="cards"></div>
-  </div>
-</section>
+<section class="how" id="approach"><div class="shell">
+  <h2 class="sec">How I work</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>Find what is holding people back</h3><p>I start with the business goal and the point where buyers hesitate.</p></li>
+    <li><b>2</b><h3>Build the message around it</h3><p>I decide what buyers need to understand first, and what proof they need.</p></li>
+    <li><b>3</b><h3>Connect the touchpoints</h3><p>Content, events, PR, landing pages and follow-up all carry the same message.</p></li>
+    <li><b>4</b><h3>Measure and improve</h3><p>I read the numbers, find the weak step and change it.</p></li>
+  </ol>
+</div></section>
 
-<section id="about">
-  <div class="shell">
-    <div class="sec-head">
-      <p class="eyebrow">About me</p>
-      <h2>MAKING NEW THINGS EASIER TO TRUST</h2>
-    </div>
-    <div class="about-grid">
-      <div>
-        <p>I work on things that are new to their buyers: an AI product, an event series with no audience yet, a consumer page with no ad budget. I find out what is stopping people from saying yes, then answer it clearly.</p>
-        <p>Earlier, as an intern at GS1 Vietnam, the national standards body, I launched its LinkedIn page and turned technical standards into plain business content.</p>
-      </div>
-      <div class="about-side">
-        <figure class="portrait">
-          <div class="frame" data-file="assets/about-portrait.jpg">
-            <img src="assets/about-portrait.jpg" alt="Kaylin Ngo" loading="lazy">
-          </div>
-        </figure>
-      <dl class="cred">
-        <div>
-          <dt>Education</dt>
-          <dd>Swinburne University of Technology<span>Media and Communication, Public Relations · Dec 2025</span></dd>
-        </div>
-        <div>
-          <dt>Publication</dt>
-          <dd>Co-author<span>A qualitative study on social media addiction and the expression of the true self among Vietnamese youth</span></dd>
-        </div>
-        <div>
-          <dt>Languages</dt>
-          <dd>Vietnamese — Native<span>English — Full Professional, IELTS 7.0</span></dd>
-        </div>
-        <div>
-          <dt>Based in</dt>
-          <dd>Hanoi, Vietnam<span>Open to Hanoi and remote roles</span></dd>
-        </div>
-      </dl>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="skills"><div class="shell">
+  <h2 class="sec">Skills</h2>
+  <dl class="skills">
+    <div><dt>Campaign strategy</dt><dd>Campaign planning, IMC, audience journey, brand storytelling</dd></div>
+    <div><dt>Content and communications</dt><dd>Content strategy, copywriting, social media, PR</dd></div>
+    <div><dt>Events</dt><dd>B2B events, event planning, event operations</dd></div>
+    <div><dt>Growth and analytics</dt><dd>Lead generation, organic growth, e-commerce, KPI and funnel tracking, Meta and Shopee reporting</dd></div>
+    <div><dt>Tools</dt><dd>WordPress, Make.com, Canva, Figma, Adobe Photoshop, Premiere Pro, Google Analytics, Excel, Google Sheets</dd></div>
+    <div><dt>In training</dt><dd>SQL, Looker Studio, Python and Power BI, through a data analytics course</dd></div>
+  </dl>
+</div></section>
 
-<section class="method">
-  <div class="shell">
-    <div class="sec-head">
-      <p class="eyebrow">How I work</p>
-      <h2>FOUR STEPS</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">01</div>
-        <h3>Find what is holding people back</h3>
-        <p>I start with the business goal and the point where buyers hesitate.</p>
-      </div>
-      <div class="step">
-        <div class="n">02</div>
-        <h3>Build the message around it</h3>
-        <p>I decide what buyers need to understand first, and what proof they need.</p>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <h3>Connect the touchpoints</h3>
-        <p>Content, events, PR, landing pages and follow-up all carry the same message.</p>
-      </div>
-      <div class="step">
-        <div class="n">04</div>
-        <h3>Measure and improve</h3>
-        <p>I read the numbers, find the weak step and change it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="shell">
-    <div class="sec-head">
-      <p class="eyebrow">Skills</p>
-      <h2>WHAT I BRING</h2>
-    </div>
-    <dl class="skill-grid">
-      <div>
-        <dt>Campaign Strategy</dt>
-        <dd>Campaign Planning · IMC · Audience Journey · Brand Storytelling</dd>
-      </div>
-      <div>
-        <dt>Content and Communications</dt>
-        <dd>Content Strategy · Copywriting · Social Media · PR</dd>
-      </div>
-      <div>
-        <dt>Events</dt>
-        <dd>B2B Events · Event Planning · Event Operations</dd>
-      </div>
-      <div>
-        <dt>Growth and Analytics</dt>
-        <dd>Lead Generation · Organic Growth · E-commerce · KPI and Funnel Tracking · Meta and Shopee Reporting</dd>
-      </div>
-      <div>
-        <dt>Tools</dt>
-        <dd>WordPress · Make.com · Canva · Figma · Adobe Photoshop · Premiere Pro · Google Analytics · Excel · Google Sheets</dd>
-      </div>
-      <div>
-        <dt>In training</dt>
-        <dd>SQL · Looker Studio · Python · Power BI, through a data analytics course</dd>
-      </div>
+<section class="about" id="about"><div class="shell about-grid">
+  <figure class="portrait"><div class="frame"><img src="assets/aboutportrait.jpg" alt="Kaylin Ngo" loading="lazy"></div></figure>
+  <div>
+    <h2 class="sec">Making new things easier to trust</h2>
+    <p>I work on things that are new to their buyers: an AI product, an event series with no audience yet, a consumer page with no ad budget. I find out what is stopping people from saying yes, then answer it clearly.</p>
+    <p>Earlier, as an intern at GS1 Vietnam, the national standards body, I launched its LinkedIn page and turned technical standards into plain business content.</p>
+    <dl class="cred">
+      <div><dt>Education</dt><dd>Swinburne University of Technology<br>Media and Communication, Public Relations, 2025</dd></div>
+      <div><dt>Publication</dt><dd>Co-author of a qualitative study on social media addiction and self-expression among Vietnamese youth</dd></div>
+      <div><dt>Languages</dt><dd>Vietnamese, native<br>English, full professional</dd></div>
+      <div><dt>Based in</dt><dd>Hanoi, Vietnam<br>Open to Hanoi and remote roles</dd></div>
     </dl>
   </div>
-</section>
+</div></section>
 
-<section class="contact" id="contact">
-  <div class="shell">
-    <p class="eyebrow">Contact</p>
-    <h2>LAUNCHING SOMETHING NEW?</h2>
-    <p class="lede">I'm open to marketing roles in Hanoi or remote.</p>
-    <div class="btns">
-      <a class="btn btn-gold" href="mailto:linhnhk514@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="assets/Kaylin-Ngo-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-    </div>
-    <dl class="contact-grid">
-      <div><dt>Email</dt><dd><a href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hoang-khanh-linh-ngo-514933215/" target="_blank" rel="noopener">Kaylin Ngo</a></dd></div>
-      <div><dt>Location</dt><dd>Hanoi, Vietnam</dd></div>
-    </dl>
-  </div>
-</section>
+<section class="contact" id="contact"><div class="shell">
+  <h2 class="sec">Launching something new?</h2>
+  <p class="lede">I'm open to marketing roles in Hanoi or remote.</p>
+  <div class="btns"><a class="btn main" href="mailto:linhnhk514@gmail.com">Email me</a><a class="btn" href="assets/Kaylin-Ngo-Resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hoang-khanh-linh-ngo-514933215/" target="_blank" rel="noopener">Kaylin Ngo</a></dd></div>
+    <div><dt>Location</dt><dd>Hanoi, Vietnam</dd></div>
+  </dl>
+</div></section>
 
-<footer>
-  <div class="shell">© 2026 Ngô Hoàng Khánh Linh (Kaylin Ngo) · Launch &amp; Growth Marketer · Hanoi</div>
-</footer>
+<footer><div class="shell">© 2026 Ngô Hoàng Khánh Linh (Kaylin Ngo)</div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full size image">
-  <button class="lb-x" type="button" id="lb-close">Close ✕</button>
+  <button class="lb-x" type="button" id="lb-close">Close</button>
   <img id="lb-img" alt="">
 </div>
 
@@ -714,7 +230,7 @@
   <div class="modal on-dark">
     <div class="modal-bar">
       <span class="who" id="modal-slug"></span>
-      <button class="x" id="close-btn" type="button">Close ✕</button>
+      <button class="x" id="close-btn" type="button">Close</button>
     </div>
     <div class="modal-in" id="modal-in"></div>
   </div>
@@ -726,10 +242,10 @@ const CASES = [
     id: "case-01",
     num: "01",
     kind: "Campaign Strategy",
-    title: "READY, SET, GO!",
+    title: "Ready, set, go!",
     meta: "Sphinx JSC, S-visor · Lead Content Marketing Specialist · Sep 2025 – Nov 2026",
     tags: ["Campaign Planning", "IMC", "Content", "PR", "Lead Generation"],
-    cover: { file: "assets/01-cover.jpg", alt: "The S-visor team at their exhibition booth" },
+    cover: { file: "assets/01cover.jpg", alt: "The S-visor team at their exhibition booth" },
     teaser: "250+ leads for a new AI product, with no paid media.",
     problem: "S-visor, a new AI product, needed enterprise leads without a paid media budget. Buyers had three doubts: the cost, the risk of a proof of concept, and who would own the intellectual property.",
     approach: "I built a 3-phase campaign that addressed those doubts through content and PR, then collected leads at events.",
@@ -740,7 +256,7 @@ const CASES = [
       "Pitched a journalist on site and secured press coverage.",
       "Built the Make.com workflows and operating procedures behind the campaign."
     ],
-    impactN: "250+ LEADS, NO PAID MEDIA",
+    impactN: "250+ leads, no paid media",
     impact: "Collected at TechFest Vietnam and AI360, then handed to the sales team. The company also earned coverage in Kinh tế - Tài chính, the Ministry of Finance's magazine.",
     video: { id: "E7Fm6TxSRv0", url: "https://youtu.be/E7Fm6TxSRv0", label: "The finished video",
       cap: "<b>Episode one of the TikTok series, produced from my script.</b> <a href='https://youtu.be/E7Fm6TxSRv0' target='_blank' rel='noopener'>Watch on YouTube ↗</a>" },
@@ -777,10 +293,10 @@ const CASES = [
     id: "case-02",
     num: "02",
     kind: "B2B Campaign and Event",
-    title: "UNLOCK GROWTH WITH AI",
+    title: "Unlock growth with AI",
     meta: "NetVietTV · Campaign Lead, freelance · Mar – May 2026 · 5 events",
     tags: ["Campaign Planning", "Landing Pages", "B2B Events", "Budget Management"],
-    cover: { file: "assets/02-cover.jpg", alt: "NetVietTV", logo: true, bg: "#FFFFFF" },
+    cover: { file: "assets/02cover.jpg", alt: "NetVietTV", logo: true, mul: true, bg: "#DDE1E7" },
     teaser: "14 of 22 attendees at the flagship event moved into the sales pipeline.",
     problem: "NetVietTV wanted sales conversations with CEOs and founders, but its new event series had no audience and no funnel. The flagship event had 30 seats to fill.",
     approach: "I planned each event as one step in a sales funnel: a landing page to fill the seats, a session built around one next step, and follow-up afterwards.",
@@ -791,25 +307,25 @@ const CASES = [
       "Managed the budget from start to finish.",
       "Ran 5 events from one reusable masterplan: 3 offline for business owners and 2 webinars for agency owners."
     ],
-    impactN: "64% OF ATTENDEES INTO PIPELINE",
+    impactN: "64% of attendees into pipeline",
     impact: "At the flagship event, 27 of 30 seats were booked and 22 people came. Of those, 14 entered the sales pipeline: 1 signed on the day, 3 signed within a week and 10 went into negotiation.",
     evidence: [
-      { file: "assets/02-masterplan.jpg", alt: "The event masterplan workbook", cap: "<b>The event masterplan.</b> Tasks, run of show, KPIs, budget and checklists in one workbook, reused for every event. Dates, names and costs are removed." }
+      { file: "assets/02masterplan.jpg", alt: "The event masterplan workbook", cap: "<b>The event masterplan.</b> Tasks, run of show, KPIs, budget and checklists in one workbook, reused for every event. Dates, names and costs are removed." }
     ],
     sites: [
-      { url: "https://khai-xuan-ai-boost.lovable.app/", host: "khai-xuan-ai-boost.lovable.app", file: "assets/02-landing-1.jpg", alt: "Khai Xuan But Pha landing page", cap: "<b>Khai Xuân Bứt Phá, offline, 21 March.</b> A live counter shows how many of the 30 places are left." },
-      { url: "https://ai-growth-unlocked.lovable.app/", host: "ai-growth-unlocked.lovable.app", file: "assets/02-landing-2.jpg", alt: "Mo Khoa Tang Truong Cung AI landing page", cap: "<b>Mở Khóa Tăng Trưởng Cùng AI, offline, 10 April.</b> Opens with a photo of the previous event as proof." },
-      { url: "https://ai-marketer-partnership.lovable.app/", host: "ai-marketer-partnership.lovable.app", file: "assets/02-landing-3.jpg", alt: "TVC AI and traditional agency webinar landing page", cap: "<b>TVC AI &amp; Agency Truyền Thống, online, 13 May.</b> For agencies, so it leads with a cost comparison." }
+      { url: "https://khai-xuan-ai-boost.lovable.app/", host: "khai-xuan-ai-boost.lovable.app", file: "assets/02landing1.jpg", alt: "Khai Xuan But Pha landing page", cap: "<b>Khai Xuân Bứt Phá, offline, 21 March.</b> A live counter shows how many of the 30 places are left." },
+      { url: "https://ai-growth-unlocked.lovable.app/", host: "ai-growth-unlocked.lovable.app", file: "assets/02landing2.jpg", alt: "Mo Khoa Tang Truong Cung AI landing page", cap: "<b>Mở Khóa Tăng Trưởng Cùng AI, offline, 10 April.</b> Opens with a photo of the previous event as proof." },
+      { url: "https://ai-marketer-partnership.lovable.app/", host: "ai-marketer-partnership.lovable.app", file: "assets/02landing3.jpg", alt: "TVC AI and traditional agency webinar landing page", cap: "<b>TVC AI &amp; Agency Truyền Thống, online, 13 May.</b> For agencies, so it leads with a cost comparison." }
     ]
   },
   {
     id: "case-04",
     num: "03",
     kind: "Organic Growth",
-    title: "TEEDEE",
+    title: "TeeDee",
     meta: "TeeDee · Campaign Lead, freelance · Jul – Sep 2026",
     tags: ["Content Strategy", "Copywriting", "Community Management"],
-    cover: { file: "assets/04-cover.jpg", alt: "TeeDee Corner", logo: true, bg: "#F7EAD9" },
+    cover: { file: "assets/04cover.jpg", alt: "TeeDee Corner", logo: true, bg: "#F7EAD9" },
     teaser: "250 new customer contacts in 28 days, with no ad spend.",
     problem: "TeeDee, a new consumer page selling by pre-order, had no ad budget. It needed people who had never heard of it to start a conversation, not just scroll past.",
     approach: "I used content to reach new people and replies to turn their interest into conversations.",
@@ -819,21 +335,21 @@ const CASES = [
       "Replied to comments and customer messages.",
       "Rebuilt the schedule around the best-performing format."
     ],
-    impactN: "250 NEW CUSTOMER CONTACTS",
+    impactN: "250 new customer contacts",
     impact: "In 28 days the page started 392 customer conversations, 250 of them with new contacts, at a 91.7% response rate. The page also recorded 319.7K organic views, 79.2% of them from non-followers.",
     evidence: [
-      { file: "assets/04-insights.jpg", alt: "Meta Business Suite analytics for 28 days", cap: "<b>Meta Business Suite, 5 Aug – 1 Sep 2026.</b> The source of every number in this case." },
-      { file: "assets/04-top-post.jpg", alt: "The best-performing TeeDee post", cap: "<b>The best-performing post.</b> The format I rebuilt the schedule around." }
+      { file: "assets/04insights.jpg", alt: "Meta Business Suite analytics for 28 days", cap: "<b>Meta Business Suite, 5 Aug – 1 Sep 2026.</b> The source of every number in this case." },
+      { file: "assets/04toppost.jpg", alt: "The best-performing TeeDee post", cap: "<b>The best-performing post.</b> The format I rebuilt the schedule around." }
     ]
   },
   {
     id: "case-05",
     num: "04",
     kind: "Brand and E-commerce",
-    title: "TÂM CHÂU",
+    title: "Tâm Châu",
     meta: "Tâm Châu · Marketing Lead, freelance · Jan – Dec 2025",
     tags: ["E-commerce", "Brand Identity", "Design Direction", "Social"],
-    cover: { file: "assets/05-cover.jpg", alt: "Tâm Châu Lunar New Year gift range key visual" },
+    cover: { file: "assets/05cover.jpg", alt: "Tâm Châu Lunar New Year gift range key visual" },
     teaser: "Product clicks up 69% in a year across two Shopee stores, with no paid media.",
     problem: "Tâm Châu, a premium tea brand, had two Shopee stores in a crowded market and no paid media. Shoppers had to find the products, recognise the brand and want to click.",
     approach: "I rewrote the listings so they were easier to find, and used one visual identity across Shopee, social, print and trade fairs.",
@@ -843,37 +359,38 @@ const CASES = [
       "Directed the Tết and Mid-Autumn gift campaigns.",
       "Created the brochures, backdrops and standees for trade fairs."
     ],
-    impactN: "PRODUCT CLICKS UP 69%",
+    impactN: "Product clicks up 69%",
     impact: "Across the two stores, product clicks rose from about 2,500 to 4,200 in a year, all organic. Clicks grew on both stores, and order conversion reached 5.82% and 6.35%.",
     albums: [
-      { label: "Shopee performance",
+      { label: "Evidence: the seller dashboards", proof: true,
         files: ["assets/05-shopee-data-1.png", "assets/05-shopee-data-2.png"],
         alt: "Shopee seller dashboards for both storefronts",
-        cap: "<b>The seller dashboards for both stores, 2025 against 2024.</b>" },
+        cap: "<b>Both stores, 2025 against 2024.</b>" },
       { label: "Tết gift campaign",
         layout: "lead",
         cols: 3,
-        files: ["assets/05-cover.jpg", "assets/05-tet-oolong-10.jpg", "assets/05-tet-oolong-9.jpg", "assets/05-tet-oolong-8.jpg"],
+        files: ["assets/05cover.jpg", "assets/05tetoolong10.jpg", "assets/05tetoolong9.jpg", "assets/05tetoolong8.jpg"],
         alt: "Tâm Châu Tết gift range campaign visuals",
         cap: "<b>Món Quà Nhỏ, Tấm Lòng To (a small gift, a big heart).</b> One set and one style for all three gift tiers, with colour showing the tier." },
       { label: "Mid-Autumn campaign",
-        files: ["assets/05-midautumn-1.jpg", "assets/05-midautumn-2.jpg"],
+        files: ["assets/05midautumn1.jpg", "assets/05midautumn2.jpg"],
         alt: "Tâm Châu Mid-Autumn gift campaign visuals",
         cap: "<b>The second gift season of the year,</b> with its own colours." }
     ],
+    evidenceLabel: "Storefronts, print and trade fair",
     evidence: [
-      { file: "assets/05-shopee-1.jpg", alt: "Tam Chau storefront on Shopee", cap: "<b>The first Shopee store.</b>" },
-      { file: "assets/05-shopee-2.jpg", alt: "The second Tam Chau Shopee storefront", cap: "<b>The second Shopee store.</b>" },
-      { file: "assets/05-brochure.jpg", alt: "Tam Chau trifold brochure, outer panels", cap: "<b>Trifold brochure, outside.</b> Handed out at trade fairs.",
-        below: { file: "assets/05-brochure-2.jpg", alt: "Tam Chau trifold brochure, inner panels", cap: "<b>Inside.</b> Certifications, sourcing and the product range." } },
-      { file: "assets/05-trade-fair.jpg", alt: "Tam Chau trade fair booth", cap: "<b>Trade fair booth.</b> The same identity in person." }
+      { file: "assets/05shopee1.jpg", alt: "Tam Chau storefront on Shopee", cap: "<b>The first Shopee store.</b>" },
+      { file: "assets/05shopee2.jpg", alt: "The second Tam Chau Shopee storefront", cap: "<b>The second Shopee store.</b>" },
+      { file: "assets/05brochure.jpg", alt: "Tam Chau trifold brochure, outer panels", cap: "<b>Trifold brochure, outside.</b> Handed out at trade fairs.",
+        below: { file: "assets/05brochure2.jpg", alt: "Tam Chau trifold brochure, inner panels", cap: "<b>Inside.</b> Certifications, sourcing and the product range." } },
+      { file: "assets/05tradefair.jpg", alt: "Tam Chau trade fair booth", cap: "<b>Trade fair booth.</b> The same identity in person." }
     ]
   },
   {
     id: "case-07",
     num: "05",
     kind: "Brand, Comms and Website",
-    title: "THIÊN LỘC KHANG",
+    title: "Thiên Lộc Khang",
     vi: true,
     meta: "Thiên Lộc Khang · Media, Communications and PR · Nov 2026 – Present",
     tags: ["Communications", "PR", "Bilingual Content", "Website"],
@@ -889,7 +406,7 @@ const CASES = [
       "Run the brand's media, communications and PR."
     ],
     impactLabel: "Delivered",
-    impactN: "ONE WEBSITE, TWO BUYER PATHS",
+    impactN: "One website, two buyer paths",
     impact: "The site is live in two languages. Trade buyers can request a quotation or a sample, and households can place an order. It launched recently, so there are no sales results to report yet.",
     evidence: [],
     sites: [
@@ -902,7 +419,7 @@ const CASES = [
     id: "case-08",
     num: "06",
     kind: "B2B Website",
-    title: "HỒNG HẢI PHÁT",
+    title: "Hồng Hải Phát",
     vi: true,
     meta: "Hồng Hải Phát · Company website · Freelance project",
     tags: ["WordPress", "B2B Content", "Product Pages"],
@@ -916,7 +433,7 @@ const CASES = [
       "Focused the blog on practical questions on chemicals and fire safety."
     ],
     impactLabel: "Delivered",
-    impactN: "PRODUCTS ORGANISED BY INDUSTRY AND USE",
+    impactN: "Products organised by industry and use",
     impact: "The site is live, with products grouped by use, from fire suppression to chemicals for paper, plastics, paint and electronics. Buyers can call, email or message on Zalo from the page.",
     evidence: [],
     sites: [
@@ -939,20 +456,17 @@ CASES.forEach(function (c) {
   btn.className = 'card';
   btn.type = 'button';
   btn.setAttribute('aria-haspopup', 'dialog');
-  const shot = c.cover
-    ? '<div class="card-shot' + (c.cover.logo ? ' logo' : '') + '" data-file="' + c.cover.file + '"' +
-        (c.cover.bg ? ' style="background:' + c.cover.bg + '"' : '') + '>' +
-        '<img src="' + c.cover.file + '" alt="' + esc(c.cover.alt) + '"></div>'
-    : '<div class="card-shot type-only' + (c.tone === 'gold' ? ' gold' : '') + '"><span>' + esc(c.title) + '</span></div>';
-  btn.innerHTML = shot +
+  btn.innerHTML = '<div class="card-shot' + (c.cover.logo ? ' logo' : '') + (c.cover.mul ? ' mul' : '') + '"' +
+      (c.cover.bg ? ' style="background:' + c.cover.bg + '"' : '') + '>' +
+      '<img src="' + c.cover.file + '" alt="' + esc(c.cover.alt) + '"></div>' +
     '<div class="card-body">' +
-      '<p class="eyebrow">' + c.num + ' · ' + esc(c.kind) + '</p>' +
-      '<h3' + (c.vi ? ' class="vi"' : '') + '>' + esc(c.title) + '</h3>' +
+      '<h4>' + esc(c.title) + '</h4>' +
+      '<p class="card-kind">' + esc(c.meta.split(' · ')[0] === c.title ? c.kind : c.meta.split(' · ')[0]) + '</p>' +
       '<p class="card-desc">' + esc(c.teaser) + '</p>' +
-      '<div class="card-more">Read the case →</div>' +
+      '<div class="card-more">Read the case</div>' +
     '</div>';
   btn.addEventListener('click', function () { open(c.id); });
-  cardsEl.appendChild(btn);
+  (c.impactLabel ? document.getElementById('cards-web') : cardsEl).appendChild(btn);
 });
 
 function siteHTML(s) {
@@ -972,8 +486,8 @@ function siteHTML(s) {
 }
 
 function albumHTML(a) {
-  return '<p class="lab">' + esc(a.label) + '</p>' +
-    '<figure class="shot" style="margin-bottom:1.75rem">' +
+  return '<div class="block"><p class="lab">' + esc(a.label) + '</p>' +
+    '<figure class="shot">' +
       '<div class="frame" data-file="' + a.files[0] + ' + ' + (a.files.length - 1) + ' more">' +
         '<div class="album-grid' + (a.layout === 'lead' ? ' lead' : '') + '"' + (a.cols ? ' style="grid-template-columns: repeat(' + a.cols + ', 1fr)"' : '') + '>' +
           a.files.map(function (f) {
@@ -982,7 +496,7 @@ function albumHTML(a) {
         '</div>' +
       '</div>' +
       '<figcaption>' + a.cap + '</figcaption>' +
-    '</figure>';
+    '</figure></div>';
 }
 
 function oneShot(ev) {
@@ -1004,25 +518,25 @@ function open(id) {
   const c = CASES.find(function (x) { return x.id === id; });
   if (!c) return;
   lastFocus = document.activeElement;
-  modalSlug.textContent = c.num + ' · ' + c.kind;
+  modalSlug.textContent = c.kind;
+  const albums = c.albums || [];
+  const block = function (label, html) { return '<div class="block"><p class="lab">' + esc(label) + '</p>' + html + '</div>'; };
   modalIn.innerHTML =
-    '<h2 id="modal-title"' + (c.vi ? ' class="vi"' : '') + '>' + esc(c.title) + '</h2>' +
-    '<div class="meta-row">' + esc(c.meta) + '</div>' +
-    '<div class="tags">' + c.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
-    '<p class="lab">The problem</p><p class="txt">' + esc(c.problem) + '</p>' +
-    '<p class="lab">Approach</p><p class="txt">' + esc(c.approach) + '</p>' +
-    '<p class="lab">What I did</p><ul>' + c.did.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-    '<div class="impact"><p class="lab">' + (c.impactLabel || 'Impact') + '</p><div class="impact-n">' + esc(c.impactN) + '</div><p>' + esc(c.impact) + '</p></div>' +
-    (c.albums ? c.albums.map(albumHTML).join('') : '') +
-    (c.video ? '<p class="lab">' + esc(c.video.label) + '</p>' +
-      '<figure class="shot" style="max-width:34rem;margin-bottom:1.75rem">' +
-        '<div class="video-frame">' +
-          '<iframe src="https://www.youtube-nocookie.com/embed/' + c.video.id + '" title="' + esc(c.video.label) + '" allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
-        '</div>' +
-        '<figcaption>' + c.video.cap + '</figcaption>' +
-      '</figure>' : '') +
-    (c.sites && c.sites.length ? '<p class="lab">Live pages</p><div class="site-grid">' + c.sites.map(siteHTML).join('') + '</div>' : '') +
-    (c.evidence.length ? '<p class="lab" style="margin-top:1.75rem">Evidence</p><div class="ev-grid">' + c.evidence.map(shotHTML).join('') + '</div>' : '');
+    '<h2 id="modal-title">' + esc(c.title) + '</h2>' +
+    '<div class="meta-row">' + c.meta.split(' · ').filter(function (m) { return m !== c.title; }).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
+    '<div class="bento">' +
+      '<div><p class="lab">Problem</p><p>' + esc(c.problem) + '</p></div>' +
+      '<div><p class="lab">Approach</p><p>' + esc(c.approach) + '</p></div>' +
+      '<div><p class="lab">What I did</p><ul>' + c.did.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="impact"><p class="lab">' + (c.impactLabel || 'Impact') + '</p><div class="impact-n">' + esc(c.impactN) + '</div><p>' + esc(c.impact) + '</p></div>' +
+    '</div>' +
+    albums.filter(function (a) { return a.proof; }).map(albumHTML).join('') +
+    (c.evidence.length ? block(c.evidenceLabel || 'Evidence', '<div class="ev-grid">' + c.evidence.map(shotHTML).join('') + '</div>') : '') +
+    (c.sites ? block('Live pages', '<div class="site-grid">' + c.sites.map(siteHTML).join('') + '</div>') : '') +
+    albums.filter(function (a) { return !a.proof; }).map(albumHTML).join('') +
+    (c.video ? block(c.video.label, '<figure class="shot"><div class="video-frame">' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + c.video.id + '" title="' + esc(c.video.label) + '" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+      '<figcaption>' + c.video.cap + '</figcaption></figure>') : '');
 
   checkImages(modalIn);
   markNumbers(modalIn);
@@ -1046,7 +560,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov
 
 /* Numbers are the argument, so they read as numbers everywhere they appear. */
 function markNumbers(root) {
-  const skip = '.eyebrow, .slug, .url, .lab, .n, .impact-n, .fact-n, .nav, .meta-row, .card-shot, h1, h2, h3, a[href]';
+  const skip = '.eyebrow, .slug, .url, .lab, .n, .impact-n, .fact-n, .nav, .meta-row, .card-shot, h1, h2, h3, h4, a[href]';
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: function (node) {
       const p = node.parentElement;
@@ -1139,7 +653,72 @@ function checkImages(root) {
 }
 
 checkImages(document);
-markNumbers(document.getElementById('cards'));
+markNumbers(document.getElementById('work'));
+
+/* The chrome K in the hero: drawn in a shader, so there is no image or library to load.
+   It redraws only while it settles in or follows the pointer. */
+(function () {
+  const box = document.getElementById('object'), cv = box.querySelector('canvas');
+  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  if (!gl) { box.classList.add('flat'); return; }
+  const fs = [
+    'precision highp float;uniform vec2 R;uniform vec2 A;uniform float W;',
+    'mat2 r(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
+    'float b(vec2 p,vec2 h){vec2 q=abs(p)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}',
+    'float sm(float a,float c,float k){float h=max(k-abs(a-c),0.)/k;return min(a,c)-h*h*k*.25;}',
+    'float M(vec3 p){p.xz=r(A.x)*p.xz;p.yz=r(A.y)*p.yz;p.xy=r(-.16)*p.xy;',
+    'float d=b(p.xy-vec2(-.62,0),vec2(.2,1.2));',
+    'd=sm(d,b(r(-.72)*(p.xy-vec2(.16,.52)),vec2(.17,.86)),.1);',
+    'd=sm(d,b(r(.66)*(p.xy-vec2(.26,-.56)),vec2(.17,.8)),.1);',
+    'd=max(d,abs(p.y)-1.2);vec2 w=vec2(d+.09,abs(p.z)-.2);return min(max(w.x,w.y),0.)+length(max(w,0.))-.09;}',
+    'vec3 N(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(M(p+e.xyy)-M(p-e.xyy),M(p+e.yxy)-M(p-e.yxy),M(p+e.yyx)-M(p-e.yyx)));}',
+    'vec3 E(vec3 d){float u=d.y,a=atan(d.x,d.z);',
+    'vec3 c=mix(vec3(.34,.36,.4),vec3(.8,.83,.88),smoothstep(-.1,.9,u));',
+    'c=mix(c,vec3(.45,.0,.02),smoothstep(-.05,-.75,u));',
+    'c=mix(c,vec3(.03),smoothstep(.16,.0,abs(u+.08+.1*sin(a*2.))));',
+    'c+=1.1*smoothstep(.2,.08,abs(u-.42-.12*sin(a*1.5+.6)));',
+    'c+=vec3(.9,.92,1.)*smoothstep(.22,.1,abs(a+.9))*smoothstep(-.5,.1,u);',
+    'c*=.72+.28*smoothstep(-.2,.5,sin(a*3.+u*4.));return c;}',
+    'vec4 S(vec2 f){vec2 u=(2.*f-R)/min(R.x,R.y*1.12);u.x-=.2*step(R.y*.95,R.x)*step(1.,W);vec3 o=vec3(0,0,5.2),d=normalize(vec3(u*1.5,-5.2));float t=3.2,h=1.;',
+    'for(int i=0;i<72;i++){h=M(o+d*t);if(h<.0012||t>7.5)break;t+=h*.9;}',
+    'if(h>.004)return vec4(0);vec3 p=o+d*t,n=N(p),q=reflect(d,n);float s=1.,k=.06;',
+    'for(int i=0;i<14;i++){float g=M(p+n*.01+q*k);s=min(s,g*7./k);if(g<.002||k>2.)break;k+=g;}',
+    'float F=pow(1.-max(dot(n,-d),0.),4.);vec3 c=mix(vec3(.1,.004,.008),E(q),.3+.7*clamp(s,0.,1.));',
+    'c=c*(.86+.3*F)+.25*F;c=c/(1.+.18*c);return vec4(clamp(c,0.,1.),1.);}',
+    'void main(){vec2 f=gl_FragCoord.xy;gl_FragColor=.25*(S(f+vec2(-.25,-.25))+S(f+vec2(.25,-.25))+S(f+vec2(-.25,.25))+S(f+vec2(.25,.25)));}'
+  ].join('\n');
+  const pr = gl.createProgram();
+  [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
+    const o = gl.createShader(s[0]); gl.shaderSource(o, s[1]); gl.compileShader(o); gl.attachShader(pr, o);
+  });
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { box.classList.add('flat'); return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
+  gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'R'), uA = gl.getUniformLocation(pr, 'A'), uW = gl.getUniformLocation(pr, 'W');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const to = [0.55, -0.2], at = still ? to.slice() : [1.15, -0.32];
+  let busy = false;
+  function draw() { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uA, at[0], at[1]); gl.uniform1f(uW, innerWidth > 960 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function tick() {
+    at[0] += (to[0] - at[0]) * 0.07; at[1] += (to[1] - at[1]) * 0.07; draw();
+    if (Math.abs(to[0] - at[0]) + Math.abs(to[1] - at[1]) > 0.002) requestAnimationFrame(tick); else busy = false;
+  }
+  function go() { if (!busy) { busy = true; requestAnimationFrame(tick); } }
+  function size() {
+    const d = Math.min(window.devicePixelRatio || 1, 1.5), w = Math.round(box.clientWidth * d), h = Math.round(box.clientHeight * d);
+    if (w && (w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; draw(); }
+  }
+  size(); addEventListener('resize', size);
+  if (still) return;
+  go();
+  if (matchMedia('(hover: hover)').matches) document.getElementById('top').addEventListener('pointermove', function (e) {
+    to[0] = 0.55 + (e.clientX / innerWidth - 0.6) * 0.5; to[1] = -0.2 + (e.clientY / innerHeight - 0.5) * 0.3; go();
+  });
+})();
 
 const hash = location.hash.replace('#', '');
 if (hash && CASES.some(function (c) { return c.id === hash; })) open(hash);
