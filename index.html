@@ -31,28 +31,27 @@ h1,h2,h3,h4,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;
 .nav-links .cta{border:1px solid var(--ink);border-radius:99px;padding:.35rem 1.1rem}
 .nav-links .cta:hover{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:36rem){.nav-links a:not(.cta){display:none}}
-.hero{overflow:hidden;background:radial-gradient(50% 62% at 74% 78%,rgba(200,0,20,.34),rgba(200,0,20,.1) 52%,transparent 78%),linear-gradient(180deg,#fff 60%,#f3f0f1)}
-.stage{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,minmax(9.4rem,1fr));min-height:min(calc(100svh - 4rem),49rem)}
-.stage::before{content:"";grid-area:1/4/5/7;border:solid var(--line);border-width:0 1px;background:linear-gradient(90deg,transparent calc(100% - 1px),var(--line) 0) 0 0/calc(100%/3) 100%,linear-gradient(transparent calc(100% - 1px),var(--line) 0) 0 0/100% 25%}
-.object{grid-area:1/3/5/7;position:relative;min-width:0}
-.object canvas{position:absolute;inset:0;width:100%;height:100%}
-.object span{position:absolute;inset:0;display:none;place-items:center;font:italic 500 32rem/1 var(--serif);color:#b9bec6}
-.object.flat span{display:grid}.object.flat canvas{display:none}
-.intro{grid-area:1/1/3/5;align-self:end;position:relative;z-index:2;padding-bottom:1.4rem}
-h1{font-size:clamp(4.2rem,9vw,8.4rem);line-height:.82;letter-spacing:-.045em}
+.hero{overflow:hidden;background:radial-gradient(38% 58% at 76% 46%,rgba(196,0,22,.5),rgba(196,0,22,.2) 45%,transparent 76%),linear-gradient(180deg,#fff 62%,#f1eff1)}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;min-height:min(calc(100svh - 4rem),48rem)}
+.words{position:relative;z-index:2;padding:2.5rem 0}
+h1{font-size:clamp(4.2rem,9.4vw,8.6rem);line-height:.84;letter-spacing:-.045em}
 h1 i{font-weight:500}
-.pitch{grid-area:3/1/5/4;position:relative;z-index:2;padding-top:1.2rem;max-width:29rem}
-.pitch .role{font:500 clamp(1.5rem,2.2vw,1.95rem)/1.2 var(--serif)}
-.pitch .lede{color:var(--soft);margin:.8rem 0 1.6rem}
+.role{font:500 clamp(1.5rem,2.3vw,2.05rem)/1.2 var(--serif);margin-top:2.1rem}
+.words .lede{color:var(--soft);font-size:1.06rem;max-width:33rem;margin:.7rem 0 1.6rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{text-decoration:none;border-radius:99px;padding:.72rem 1.6rem;border:1px solid var(--ink)}
 .btn:hover{border-color:var(--red);color:var(--red)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}.btn.main:hover{background:#7c000b}
-.tile{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:1.1rem;border:1px solid #fff;border-radius:4px;background:linear-gradient(140deg,rgba(255,255,255,.97),rgba(255,255,255,.88));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 34px -18px rgba(90,0,12,.5)}
-.tile .big{font-size:clamp(2.7rem,4.3vw,3.8rem);font-weight:600;color:var(--red);line-height:.95}
-.tile span{font-size:.95rem;line-height:1.4;margin-top:.3rem}
-.t1{grid-area:4/4}.t2{grid-area:3/5}.t3{grid-area:2/6}
-@media(max-width:60rem){.stage{display:block;min-height:0;padding:2.8rem 0 1.5rem}.stage::before{display:none}.object{height:min(88vw,26rem);margin:.5rem 0 -5.5rem}.tile{margin-top:-1px;border-radius:0;display:grid;grid-template-columns:7.4rem 1fr;align-items:center;gap:.8rem}.tile span{margin:0}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:2.4rem}
+.stats div{padding:1.05rem 1.2rem 1.15rem;border:1px solid #d6d8dd;border-radius:6px;background:linear-gradient(120deg,#fff 30%,#eceef2);box-shadow:0 20px 34px -26px rgba(70,8,18,.65)}
+.stats .big{display:block;font-size:clamp(2.4rem,3.7vw,3.2rem);font-weight:600;color:var(--red);line-height:1}
+.stats span{display:block;line-height:1.35;margin-top:.3rem}
+.object{position:relative;align-self:stretch;min-height:25rem}
+.object canvas{position:absolute;top:0;left:-28%;width:142%;height:100%}
+.object span{position:absolute;inset:0;display:none;place-items:center;font:italic 500 26rem/1 var(--serif);color:#b9bec6}
+.object.flat span{display:grid}.object.flat canvas{display:none}
+@media(max-width:60rem){.hero{background:radial-gradient(70% 26% at 50% 58%,rgba(196,0,22,.42),rgba(196,0,22,.14) 52%,transparent 80%),linear-gradient(180deg,#fff 62%,#f1eff1)}.stage{grid-template-columns:minmax(0,1fr);min-height:0;padding:2.4rem 0 2rem}.words{display:contents}.words>*{position:relative;z-index:2}.object{order:1;min-height:0;height:min(88vw,28rem);margin-top:.6rem}.object canvas{left:0;width:100%}.stats{order:2;margin-top:0}}
+@media(max-width:40rem){.stats{grid-template-columns:minmax(0,1fr);gap:.6rem}.stats div{display:grid;grid-template-columns:7.4rem 1fr;align-items:center;padding:.8rem 1.1rem}.stats span{margin:0}}
 section{padding:clamp(4.5rem,8vw,7rem) 0}
 .sec{font-size:clamp(2.7rem,5vw,4.4rem);line-height:1;letter-spacing:-.03em}
 .band{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem clamp(1.2rem,2.4vw,2.2rem);margin-top:clamp(2.6rem,5vw,4.2rem)}
@@ -161,16 +160,18 @@ footer{padding:1.4rem 0 1.8rem;color:var(--soft);font-size:.88rem}
 </div></nav>
 
 <header class="hero" id="top"><div class="shell"><div class="stage">
-  <div class="intro"><h1><i>Kaylin</i> Ngo</h1></div>
-  <div class="pitch">
+  <div class="words">
+    <h1><i>Kaylin</i> Ngo</h1>
     <p class="role">Data-Driven Launch &amp; Growth Marketer</p>
     <p class="lede">I launch products, events and websites, then use the numbers to improve them. I direct AI agents and build automated workflows.</p>
     <div class="btns"><a class="btn main" href="#work">View work</a><a class="btn" href="#contact">Contact me</a></div>
+    <div class="stats">
+      <div><b class="big">250+</b><span>organic leads</span></div>
+      <div><b class="big">64%</b><span>of flagship event attendees into pipeline</span></div>
+      <div><b class="big">+69%</b><span>product clicks in a year</span></div>
+    </div>
   </div>
   <div class="object" id="object" aria-hidden="true"><canvas></canvas><span>K</span></div>
-  <div class="tile t1"><b class="big">250+</b><span>organic leads</span></div>
-  <div class="tile t2"><b class="big">64%</b><span>of flagship event attendees into pipeline</span></div>
-  <div class="tile t3"><b class="big">+69%</b><span>product clicks in a year</span></div>
 </div></div></header>
 
 <section id="work"><div class="shell">
@@ -179,17 +180,17 @@ footer{padding:1.4rem 0 1.8rem;color:var(--soft);font-size:.88rem}
 </div></section>
 
 <section class="shared" id="shared"><div class="shell">
-  <h2 class="sec">What they share</h2>
+  <h2 class="sec">What the projects have in common</h2>
   <div class="sheet" id="sheet"></div>
 </div></section>
 
 <section id="approach"><div class="shell">
   <h2 class="sec">How I work</h2>
   <ol class="steps">
-    <li><b>1</b><h3>Find the doubt</h3><p>What stops buyers from saying yes.</p></li>
-    <li><b>2</b><h3>Answer it</h3><p>One clear message, with proof.</p></li>
-    <li><b>3</b><h3>Repeat it everywhere</h3><p>Content, events, PR, web and follow-up.</p></li>
-    <li><b>4</b><h3>Measure, then improve</h3><p>Find the weak step and change it.</p></li>
+    <li><b>1</b><h3>Find what holds buyers back</h3><p>Start with the business goal and the buyer's main doubt.</p></li>
+    <li><b>2</b><h3>Answer it with proof</h3><p>One clear message, backed by evidence.</p></li>
+    <li><b>3</b><h3>Keep it consistent</h3><p>The same message in content, events, PR, web and follow-up.</p></li>
+    <li><b>4</b><h3>Measure and improve</h3><p>Find the weak step and fix it.</p></li>
   </ol>
 </div></section>
 
@@ -209,7 +210,7 @@ footer{padding:1.4rem 0 1.8rem;color:var(--soft);font-size:.88rem}
 
 <section class="contact" id="contact"><div class="shell">
   <div>
-    <h2 class="sec">Launching something new?</h2>
+    <h2 class="sec">Hiring a launch or growth marketer?</h2>
     <p class="lede">I'm open to marketing roles in Hanoi or remote.</p>
     <div class="btns"><a class="btn main" href="mailto:linhnhk514@gmail.com">Email me</a><a class="btn" href="resume.html">View resume</a></div>
   </div>
@@ -456,7 +457,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /* Projects are grouped by the kind of work, so the common thread shows first. */
 const GROUPS = [
-  { name: 'B2B campaigns', line: 'Events that turn interest into sales leads', ids: ['case-01', 'case-02'] },
+  { name: 'B2B campaigns', line: 'Campaigns and events that bring in sales leads', ids: ['case-01', 'case-02'] },
   { name: 'Organic growth', line: 'Organic reach, contacts and clicks', ids: ['case-04', 'case-05'] },
   { name: 'Websites', line: 'Clear paths for each kind of buyer', ids: ['case-07', 'case-08'] }
 ];
@@ -699,30 +700,39 @@ checkImages(document);
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
   if (!gl) { box.classList.add('flat'); return; }
   const fs = [
-    'precision highp float;uniform vec2 R;uniform vec2 A;uniform float W;',
+    'precision highp float;uniform vec2 R;uniform vec2 A;uniform float Q;',
     'mat2 r(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
     'float b(vec2 p,vec2 h){vec2 q=abs(p)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}',
     'float sm(float a,float c,float k){float h=max(k-abs(a-c),0.)/k;return min(a,c)-h*h*k*.25;}',
-    'float M(vec3 p){p.xz=r(A.x)*p.xz;p.yz=r(A.y)*p.yz;p.xy=r(-.16)*p.xy;',
-    'float d=b(p.xy-vec2(-.62,0),vec2(.2,1.2));',
-    'd=sm(d,b(r(-.72)*(p.xy-vec2(.16,.52)),vec2(.17,.86)),.1);',
-    'd=sm(d,b(r(.66)*(p.xy-vec2(.26,-.56)),vec2(.17,.8)),.1);',
-    'd=max(d,abs(p.y)-1.2);vec2 w=vec2(d+.09,abs(p.z)-.2);return min(max(w.x,w.y),0.)+length(max(w,0.))-.09;}',
+    /* object space: the K stands on the floor plane y = -1.2 */
+    'vec3 T(vec3 v){v.yz=r(A.y)*v.yz;v.xz=r(A.x)*v.xz;return v;}',
+    'vec3 I(vec3 v){v.xz=r(-A.x)*v.xz;v.yz=r(-A.y)*v.yz;return v;}',
+    'float M(vec3 p){float d=b(p.xy-vec2(-.62,0),vec2(.2,1.3));',
+    'd=sm(d,b(r(-.72)*(p.xy-vec2(.16,.52)),vec2(.17,.96)),.1);',
+    'd=sm(d,b(r(.66)*(p.xy-vec2(.26,-.56)),vec2(.17,.95)),.1);',
+    'd=max(d,abs(p.y)-1.2);vec2 w=vec2(d+.07,abs(p.z)-.24);return min(max(w.x,w.y),0.)+length(max(w,0.))-.07;}',
     'vec3 N(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(M(p+e.xyy)-M(p-e.xyy),M(p+e.yxy)-M(p-e.yxy),M(p+e.yyx)-M(p-e.yyx)));}',
     'vec3 E(vec3 d){float u=d.y,a=atan(d.x,d.z);',
-    'vec3 c=mix(vec3(.34,.36,.4),vec3(.8,.83,.88),smoothstep(-.1,.9,u));',
-    'c=mix(c,vec3(.45,.0,.02),smoothstep(-.05,-.75,u));',
-    'c=mix(c,vec3(.2,.17,.19),smoothstep(.16,.0,abs(u+.08+.1*sin(a*2.))));',
-    'c+=1.1*smoothstep(.2,.08,abs(u-.42-.12*sin(a*1.5+.6)));',
-    'c+=vec3(.9,.92,1.)*smoothstep(.22,.1,abs(a+.9))*smoothstep(-.5,.1,u);',
-    'c*=.72+.28*smoothstep(-.2,.5,sin(a*3.+u*4.));return c;}',
-    'vec4 S(vec2 f){vec2 u=(2.*f-R)/min(R.x,R.y*1.12);u.x-=.2*step(R.y*.95,R.x)*step(1.,W);vec3 o=vec3(0,0,5.2),d=normalize(vec3(u*1.5,-5.2));float t=3.2,h=1.;',
-    'for(int i=0;i<96;i++){h=M(o+d*t);if(h<.0012||t>7.5)break;t+=h*.9;}',
-    'if(h>.0016)return vec4(0);vec3 p=o+d*t,n=N(p),q=reflect(d,n);float s=1.,k=.06;',
-    'for(int i=0;i<14;i++){float g=M(p+n*.01+q*k);s=min(s,g*7./k);if(g<.002||k>2.)break;k+=g;}',
-    'float F=pow(1.-max(dot(n,-d),0.),4.);vec3 c=mix(vec3(.4,.04,.07),E(q),.3+.7*clamp(s,0.,1.));',
-    'c=c*(.86+.3*F)+.25*F;c=c/(1.+.18*c);return vec4(clamp(c,0.,1.),1.);}',
-    'void main(){vec2 f=gl_FragCoord.xy;gl_FragColor=.25*(S(f+vec2(-.25,-.25))+S(f+vec2(.25,-.25))+S(f+vec2(-.25,.25))+S(f+vec2(.25,.25)));}'
+    'vec3 c=mix(vec3(.56,.57,.61),vec3(.9,.92,.96),smoothstep(-.25,.7,u));',
+    'c=mix(c,vec3(.55,.01,.05),smoothstep(-.3,-.85,u));',
+    'c=mix(c,vec3(.16,.13,.16),.85*smoothstep(.13,.0,abs(u+.3+.16*sin(a*2.+.7))));c+=.55*smoothstep(.16,.02,abs(u-.02-.35*a));',
+    'c+=1.25*smoothstep(.2,.08,abs(u-.42-.12*sin(a*1.5+.6)));',
+    'c+=vec3(1.,1.,1.05)*smoothstep(.24,.1,abs(a+.9))*smoothstep(-.5,.1,u);',
+    'c+=vec3(.75,.02,.06)*smoothstep(.5,.1,abs(a-1.9))*smoothstep(-.9,.2,u);',
+    'c*=.66+.34*smoothstep(-.5,.5,sin(a*3.6+u*6.5+.9));return c;}',
+    'vec3 C(vec3 p,vec3 d){vec3 n=N(p),q=reflect(d,n);float s=1.,k=.06;',
+    'for(int i=0;i<12;i++){float g=M(p+n*.01+q*k);s=min(s,g*7./k);if(g<.002||k>2.)break;k+=g;}',
+    'float F=pow(1.-max(dot(n,-d),0.),4.);vec3 c=mix(vec3(.34,.03,.06),E(normalize(I(q+p*vec3(.5,.42,.3)))),.3+.7*clamp(s,0.,1.));',
+    'c=c*(.9+.3*F)+.2*F;return clamp(c/(1.+.16*c),0.,1.);}',
+    'vec4 S(vec2 f){vec2 u=(2.*f-R)/min(R.x,R.y);u.y-=.1;u.x-=.1*step(R.y*1.02,R.x);vec3 o=T(vec3(0,0,5.4)),d=T(normalize(vec3(u*1.68,-5.4)));float t=3.4,h=1.;',
+    'for(int i=0;i<90;i++){h=M(o+d*t);if(h<.0012||t>7.6)break;t+=h*.9;}',
+    'if(h<.0016)return vec4(C(o+d*t,d),1.);if(d.y>-.001)return vec4(0);',
+    'vec3 P=o+d*((-1.2-o.y)/d.y);float z=dot(P.xz,P.xz);if(z>14.)return vec4(0);',
+    'float m=M(P+vec3(-.08,.05,.06)),a=clamp(.55*exp(-7.*max(m,0.))+.22*exp(-2.2*max(m,0.)),0.,1.)*smoothstep(12.,2.,z);',
+    'vec3 e=vec3(d.x,-d.y,d.z);t=.01;h=1.;for(int i=0;i<44;i++){h=M(P+e*t);if(h<.002||t>3.)break;t+=max(h*.9,.004);}',
+    'float g=0.;vec3 c=vec3(0);if(h<.004){vec3 p=P+e*t;c=C(p,e);g=.42*exp(-1.9*(p.y+1.2));}',
+    'vec2 v=f/R;float k=smoothstep(0.,.18,v.x)*smoothstep(1.,.84,v.x)*smoothstep(0.,.17,v.y);a*=k;g*=k;return vec4(c*g+vec3(.16,.01,.04)*a*(1.-g),1.-(1.-g)*(1.-a));}',
+    'void main(){vec2 f=gl_FragCoord.xy;if(Q<.5){gl_FragColor=S(f);return;}gl_FragColor=.25*(S(f+vec2(-.25,-.25))+S(f+vec2(.25,-.25))+S(f+vec2(-.25,.25))+S(f+vec2(.25,.25)));}'
   ].join('\n');
   const pr = gl.createProgram();
   [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
@@ -735,25 +745,25 @@ checkImages(document);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
   gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
-  const uR = gl.getUniformLocation(pr, 'R'), uA = gl.getUniformLocation(pr, 'A'), uW = gl.getUniformLocation(pr, 'W');
+  const uR = gl.getUniformLocation(pr, 'R'), uA = gl.getUniformLocation(pr, 'A'), uQ = gl.getUniformLocation(pr, 'Q');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const to = [0.55, -0.2], at = still ? to.slice() : [1.15, -0.32];
+  const to = [-0.5, 0.13], at = still ? to.slice() : [-1.1, 0.2];
   let busy = false;
-  function draw() { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uA, at[0], at[1]); gl.uniform1f(uW, innerWidth > 960 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function draw(fine) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uA, at[0], at[1]); gl.uniform1f(uQ, fine ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function tick() {
-    at[0] += (to[0] - at[0]) * 0.07; at[1] += (to[1] - at[1]) * 0.07; draw();
-    if (Math.abs(to[0] - at[0]) + Math.abs(to[1] - at[1]) > 0.002) requestAnimationFrame(tick); else busy = false;
+    at[0] += (to[0] - at[0]) * 0.07; at[1] += (to[1] - at[1]) * 0.07;
+    if (Math.abs(to[0] - at[0]) + Math.abs(to[1] - at[1]) > 0.002) { draw(false); requestAnimationFrame(tick); } else { draw(true); busy = false; }
   }
   function go() { if (!busy) { busy = true; requestAnimationFrame(tick); } }
   function size() {
-    const d = Math.min(window.devicePixelRatio || 1, 1.5), w = Math.round(box.clientWidth * d), h = Math.round(box.clientHeight * d);
-    if (w && (w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; draw(); }
+    const d = Math.min(window.devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (w && (w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; draw(true); }
   }
   size(); addEventListener('resize', size);
   if (still) return;
   go();
   if (matchMedia('(hover: hover)').matches) document.getElementById('top').addEventListener('pointermove', function (e) {
-    to[0] = 0.55 + (e.clientX / innerWidth - 0.6) * 0.5; to[1] = -0.2 + (e.clientY / innerHeight - 0.5) * 0.3; go();
+    to[0] = -0.5 + (e.clientX / innerWidth - 0.6) * 0.5; to[1] = 0.13 + (e.clientY / innerHeight - 0.5) * 0.1; go();
   });
 })();
 
